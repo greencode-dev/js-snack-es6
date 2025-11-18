@@ -126,3 +126,39 @@ outputContainer.innerHTML += `
 
     </div>
 `;
+
+/*
+    BONUS
+    Nello snack 2, invece di pushare le stringhe, pushate un NUOVO oggetto che conterrà: il nome della squadra e i falli subiti.
+*/
+
+console.log('\n--- BONUS SNACK 2 ---');
+
+// Creo un nuovo array per gli oggetti con nome e falli
+const squadreNomiFalli = [];
+for (let i = 0; i < squadreAggiornate.length; i++) {
+  const squadra = squadreAggiornate[i];
+  const nuovoOggetto = {
+    nome: squadra.nome,
+    falli_subiti: squadra.falli_subiti,
+  };
+  squadreNomiFalli.push(nuovoOggetto);
+}
+
+console.log('Nuovo array con solo nome e falli subiti:');
+console.log(squadreNomiFalli); // Mantengo il log
+
+// --- Stampa in HTML (BONUS) ---
+outputContainer.innerHTML += `
+    <div class="snack">
+        <h2>Bonus Snack 2: Nomi e falli subiti</h2>
+        <ul>
+            ${squadreNomiFalli
+              .map(
+                (squadra) => `
+                <li><strong>${squadra.nome}</strong> (Falli Subiti: ${squadra.falli_subiti})</li>`
+              )
+              .join('')}
+        </ul>
+    </div>
+`;
