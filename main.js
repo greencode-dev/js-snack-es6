@@ -60,3 +60,69 @@ outputContainer.innerHTML += `
         </ul>
     </div>
 `;
+
+/*
+    Snack2
+    Creo un array di oggetti di squadre di calcio.
+    Ogni squadra avrà diverse proprietà: nome, punti fatti, falli subiti.
+    Il nome sarà l’unica proprietà da compilare, le altre saranno tutte settate a 0.
+    Per ogni elemento dell'array, genera numeri random al posto degli 0 nelle proprietà “punti fatti” e “falli subiti”.
+    Infine, crea un nuovo array di stringhe in cui vengono pushiati solo i nomi delle squadre.
+*/
+
+console.log('\n--- SNACK 2 ---');
+
+const squadre = [
+  { nome: 'Napoli', punti_fatti: 0, falli_subiti: 0 },
+  { nome: 'Juventus', punti_fatti: 0, falli_subiti: 0 },
+  { nome: 'Inter', punti_fatti: 0, falli_subiti: 0 },
+  { nome: 'Milan', punti_fatti: 0, falli_subiti: 0 },
+];
+
+const getRandomNumber = (min, max) => Math.floor(Math.random() * (max - min + 1)) + min;
+
+// Creo un nuovo array per le squadre aggiornate
+const squadreAggiornate = [];
+for (let i = 0; i < squadre.length; i++) {
+  const squadra = squadre[i];
+  // Creo un nuovo oggetto per non modificare l'originale
+  const squadraAggiornata = {
+    nome: squadra.nome,
+    punti_fatti: getRandomNumber(50, 100),
+    falli_subiti: getRandomNumber(300, 600),
+  };
+  squadreAggiornate.push(squadraAggiornata);
+}
+
+console.log('Squadre con punti e falli random:');
+console.log(squadreAggiornate); // Risultato finale Snack 2
+
+// Creo un nuovo array per i soli nomi
+const nomiSquadre = [];
+for (let i = 0; i < squadreAggiornate.length; i++) {
+  const squadra = squadreAggiornate[i];
+  nomiSquadre.push(squadra.nome);
+}
+console.log('Array con solo i nomi delle squadre:', nomiSquadre); // Mantengo il log
+
+// --- Stampa in HTML (Snack 2) ---
+outputContainer.innerHTML += `
+    <div class="snack">
+        <h2>Snack 2: Squadre di calcio</h2>
+        <h3>Squadre con punti e falli generati casualmente:</h3>
+        <ul>
+            ${squadreAggiornate
+              .map(
+                (squadra) => `
+                <li>
+                    <strong>${squadra.nome}</strong> (Punti: ${squadra.punti_fatti}, Falli Subiti: ${squadra.falli_subiti})
+                </li>`
+              )
+              .join('')}
+        </ul>
+        
+        <h3>Nuovo array con solo i nomi:</h3>
+        <p>${nomiSquadre.join(', ')}</p>
+
+    </div>
+`;
